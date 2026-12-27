@@ -1,0 +1,15 @@
+# Deploy gratuito no Render (https://render.com) — plano Free, sem cartão.
+services:
+  - type: web
+    name: minhas-tarefas-api
+    runtime: node
+    plan: free
+    buildCommand: npm install && cd client && npm install && npm run build
+    startCommand: npm start
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: JWT_SECRET
+        generateValue: true
+      - key: CORS_ORIGIN
+        value: https://minhas-tarefas-hilton.netlify.app

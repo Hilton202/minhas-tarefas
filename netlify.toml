@@ -1,0 +1,11 @@
+# Front-end no Netlify (grátis). A API fica no Render; ajuste VITE_API_URL
+# nas variáveis de ambiente do Netlify para a URL pública da API.
+[build]
+  base = "client"
+  command = "npm install && npm run build"
+  publish = "dist"
+
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
